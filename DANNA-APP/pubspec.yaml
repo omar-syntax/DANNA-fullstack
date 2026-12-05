@@ -1,0 +1,91 @@
+name: danna_app
+description: "Danna - neonatal care discovery and booking for families."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  flutter_riverpod: ^3.5.0
+  dio: ^5.11.1
+  go_router: ^18.1.4
+  intl: ^0.20.3
+
+  connectivity_plus: ^7.3.2
+  cached_network_image: ^4.0.7
+  flutter_secure_storage: ^11.2.0
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  file_picker: ^13.4.0
+
+  cupertino_icons: ^1.0.8
+  geolocator: ^14.0.1
+  geocoding: ^5.0.1
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#F5FAFC"
+  image_path: assets/images/danna_logo.png
+  adaptive_icon_background: "#F5FAFC"
+  adaptive_icon_foreground: assets/images/danna_logo.png
+  adaptive_icon_foreground_inset: 18
+  web:
+    generate: true
+    image_path: assets/images/danna_logo.png
+    background_color: "#F5FAFC"
+    theme_color: "#078B8B"
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/images/handoff/
+    - assets/images/danna_logo.png
+    - assets/images/mother_baby_hero.jpg
+    - assets/images/baby_checkup.jpg
+    - assets/images/newborn_incubator.jpg
+    - assets/images/photo_2026-12-02_22-50-28.jpg
+    - assets/images/photo_2026-12-02_22-50-30.jpg
+    - assets/images/photo_2026-12-02_22-50-33.jpg
+    - assets/images/photo_2026-12-02_22-50-38.jpg
+    - assets/images/photo_2026-12-02_22-50-40.jpg
+    - assets/images/photo_2026-12-02_22-50-41.jpg
+    - assets/images/photo_2026-12-02_22-50-45.jpg
+    - assets/images/reference_home_hero.jpg
+    - assets/images/reference_onboarding_1.jpg
+    - assets/images/reference_onboarding_2.jpg
+    - assets/images/reference_onboarding_3.jpg
+    - assets/images/reference_store_product_1.jpg
+    - assets/images/reference_store_product_2.jpg
+    - assets/images/reference_store_product_3.jpg
+    - assets/images/reference_store_product_4.jpg
+    - assets/images/reference_store_product_5.jpg
+    - assets/images/reference_store_product_6.jpg
+    - assets/images/reference_store_banner.jpg
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Cairo-ExtraBold.ttf
+          weight: 800
