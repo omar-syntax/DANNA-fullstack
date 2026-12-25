@@ -16,6 +16,7 @@ const primaryNav = [
   },
   { label: 'Data Review', icon: 'fileCheck', path: '/data-reviews', badge: 'reviews' },
   { label: 'Doctors', icon: 'stethoscope', path: '/doctors' },
+  { label: 'Articles', icon: 'fileCheck', path: '/admin/articles' },
   { label: 'Store', icon: 'store', path: '/store' },
   { label: 'Users', icon: 'users', path: '/users' },
 ]
@@ -29,6 +30,7 @@ const hospitalNav = [
   { label: 'Services', icon: 'heartPulse', path: '/services' },
   { label: 'Staff', icon: 'users', path: '/staff' },
   { label: 'Data Reviews', icon: 'fileCheck', path: '/data-reviews' },
+  { label: 'Articles', icon: 'fileCheck', path: '/admin/articles' },
   { label: 'Profile', icon: 'building', path: '/hospital-profile' },
 ]
 
@@ -55,7 +57,9 @@ export default function AdminShell({
   const location = useLocation()
   const navigate = useNavigate()
   const isSuperAdmin = user?.role === 'super_admin'
-  const navigationItems = isSuperAdmin ? primaryNav : hospitalNav
+  const navigationItems = isSuperAdmin
+    ? primaryNav
+    : hospitalNav.filter((item) => item.path !== '/admin/articles' || user?.role === 'hospital_admin')
   const showSearch = isSuperAdmin || [
     '/hospitals',
     '/hospital-requests',
@@ -215,7 +219,7 @@ export default function AdminShell({
       return
     }
 
-    navigate('/')
+    navigate('/app')
   }
 
   function runPalette(event) {

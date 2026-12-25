@@ -6,7 +6,7 @@ export default function HospitalFooter() {
 
   return (
     <footer className="hospital-global-footer">
-      <Link className="hospital-footer-brand" to="/" aria-label={t('DANNA hospital workspace')}>
+      <Link className="hospital-footer-brand" to="/app" aria-label={t('DANNA hospital workspace')}>
         <img src="/dhana-logo-removebg-preview.png" alt="" />
         <span>
           <strong>DANNA</strong>

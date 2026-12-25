@@ -22,6 +22,7 @@ import AdminDashboard from './pages/AdminDashboard'
 import AdminHospitalDetail from './pages/AdminHospitalDetail'
 import AdminUsers from './pages/AdminUsers'
 import AdminDoctors from './pages/AdminDoctors'
+import AdminArticles from './pages/AdminArticles'
 import AdminStore from './pages/AdminStore'
 import AdminProfile from './pages/AdminProfile'
 import AdminReports from './pages/AdminReports'
@@ -41,6 +42,9 @@ import HospitalLifecycleAccess from './pages/HospitalLifecycleAccess'
 import Login from './pages/Login'
 import RegisterHospital from './pages/RegisterHospital'
 import ErrorPage from './pages/ErrorPage'
+import Landing from './pages/Landing'
+import PublicArticles from './pages/PublicArticles'
+import PublicArticleDetail from './pages/PublicArticleDetail'
 import AdminShell from './components/AdminShell'
 import HospitalFooter from './components/HospitalFooter'
 import { AuthProvider } from './AuthContext'
@@ -75,7 +79,7 @@ function ProtectedRoute({ children }) {
   const { t } = useLocale()
   const location = useLocation()
   const protectedPaths = [
-    '/',
+    '/app',
     '/hospitals',
     '/hospital-requests',
     '/data-reviews',
@@ -91,6 +95,7 @@ function ProtectedRoute({ children }) {
     '/users',
     '/doctors',
     '/store',
+    '/admin/articles',
     '/profile',
     '/settings',
     '/reports',
@@ -154,7 +159,7 @@ function ProtectedRoute({ children }) {
 function RoleRoute({ role, children }) {
   const { user, status } = useAuth()
   if (status !== 'authenticated' || !user || user.role !== role) {
-    return <Navigate to="/" replace />
+    return <Navigate to="/app" replace />
   }
   return children
 }
@@ -182,7 +187,7 @@ function GuestRoute({ children }) {
                 search: destination.search || '',
                 hash: destination.hash || '',
               }
-            : '/'
+            : '/app'
         }
         replace
       />
@@ -214,7 +219,7 @@ function DashboardLayout() {
           </div>
           <div className="menu-label">{t('ACCOUNT STATUS')}</div>
           <nav className="navigation">
-            <Link className={`nav-item ${location.pathname !== '/hospital-corrections' ? 'active' : ''}`} to="/">
+            <Link className={`nav-item ${location.pathname !== '/hospital-corrections' ? 'active' : ''}`} to="/app">
               <span>ⓘ</span> {t('Decision details')}
             </Link>
             {user.status === 'rejected' && (
@@ -234,16 +239,16 @@ function DashboardLayout() {
           {logoutError && <p className="sidebar-feedback" role="alert">{t(logoutError)}</p>}
         </aside>
         <Routes>
-          <Route path="/" element={<HospitalLifecycleAccess status={user.status} />} />
+          <Route path="/app" element={<HospitalLifecycleAccess status={user.status} />} />
           <Route
             path="/hospital-corrections"
             element={
               user.status === 'rejected'
                 ? <HospitalProfile rejectedRegistration />
-                : <Navigate to="/" replace />
+                : <Navigate to="/app" replace />
             }
           />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/app" replace />} />
         </Routes>
         <HospitalFooter />
       </div>
@@ -259,7 +264,7 @@ function DashboardLayout() {
         user={user}
       >
         <Routes>
-          <Route path="/" element={<HospitalDashboard />} />
+          <Route path="/app" element={<HospitalDashboard />} />
           <Route path="/hospitals" element={<Hospitals />} />
           <Route
             path="/hospital-profile"
@@ -272,8 +277,12 @@ function DashboardLayout() {
           <Route path="/services" element={<MedicalServices />} />
           <Route path="/data-reviews" element={<HospitalDataReviews />} />
           <Route path="/staff" element={<HospitalStaff />} />
+          <Route
+            path="/admin/articles"
+            element={user?.role === 'hospital_admin' ? <AdminArticles /> : <Navigate to="/app" replace />}
+          />
           <Route path="/change-password" element={<ChangePassword />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/app" replace />} />
         </Routes>
       </AdminShell>
     )
@@ -304,7 +313,7 @@ function DashboardLayout() {
       user={user}
     >
       <Routes>
-        <Route path="/" element={<AdminDashboard />} />
+        <Route path="/app" element={<AdminDashboard />} />
         <Route path="/hospitals" element={<Hospitals />} />
         <Route
           path="/hospitals/:hospitalId"
@@ -404,7 +413,8 @@ function DashboardLayout() {
             </RoleRoute>
           }
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/admin/articles" element={<AdminArticles />} />
+        <Route path="*" element={<Navigate to="/app" replace />} />
       </Routes>
     </AdminShell>
   )
@@ -414,18 +424,20 @@ function AppRoutes() {
   const { user } = useAuth()
   const location = useLocation()
   const isPublicRoute = [
+    '/',
     '/login',
     '/register-hospital',
     '/accept-staff-invitation',
     '/forgot-password',
     '/reset-password',
   ].includes(location.pathname)
+    || /^\/articles(?:\/[^/]+)?$/.test(location.pathname)
   const restrictedHospitalAdmin = user?.role === 'hospital_admin'
     && ['rejected', 'suspended'].includes(user.status)
     && user.hospital?.status === user.status
   const isErrorRoute = ['/404', '/something-went-wrong'].includes(location.pathname)
     || (!isPublicRoute && ![
-      '/',
+      '/app',
       '/hospitals',
       '/hospital-requests',
       '/data-reviews',
@@ -440,6 +452,7 @@ function AppRoutes() {
       '/change-password',
       '/users',
       '/doctors',
+      '/admin/articles',
       '/store',
       '/profile',
       '/settings',
@@ -451,12 +464,14 @@ function AppRoutes() {
       && !/^\/hospitals\/\d+$/.test(location.pathname)
       && !/^\/hospital-requests\/\d+$/.test(location.pathname))
   const showLanguageSwitcher = !isErrorRoute
+    && location.pathname !== '/'
     && (!user || isPublicRoute || restrictedHospitalAdmin || user.status !== 'active')
 
   return (
     <>
       {showLanguageSwitcher && <LanguageSwitcher />}
       <Routes>
+        <Route path="/" element={<Landing />} />
         <Route
           path="/login"
           element={
@@ -483,6 +498,8 @@ function AppRoutes() {
           }
         />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/articles" element={<PublicArticles />} />
+        <Route path="/articles/:slug" element={<PublicArticleDetail />} />
         <Route
           path="/*"
           element={
