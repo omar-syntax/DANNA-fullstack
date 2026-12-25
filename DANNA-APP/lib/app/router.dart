@@ -38,13 +38,13 @@ import 'package:danna_app/features/store/presentation/checkout_page.dart';
 import 'package:danna_app/features/store/presentation/orders_page.dart';
 import 'package:danna_app/features/store/presentation/product_detail_page.dart';
 import 'package:danna_app/features/store/presentation/store_page.dart';
+import 'package:danna_app/features/articles/presentation/articles_page.dart';
 import 'package:danna_app/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'shell.dart';
-import '../features/showcase/presentation/showcase_pages.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefresh();
@@ -171,6 +171,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/store/cart', builder: (_, _) => const CartPage()),
       GoRoute(path: '/store/checkout', builder: (_, _) => const CheckoutPage()),
       GoRoute(path: '/store/orders', builder: (_, _) => const OrdersPage()),
+      GoRoute(path: '/articles', builder: (_, _) => ArticlesPage()),
       GoRoute(
         path: '/community/new',
         builder: (_, state) => CommunityComposerPage(
@@ -183,10 +184,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => CommunityPostPage(
           postId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
         ),
-      ),
-      GoRoute(
-        path: '/health-library',
-        builder: (_, _) => const HealthLibraryPage(),
       ),
       GoRoute(path: '/search', redirect: (_, _) => '/explore'),
       GoRoute(path: '/map', redirect: (_, _) => '/nearby'),

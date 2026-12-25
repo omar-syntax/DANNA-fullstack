@@ -1,9 +1,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import 'dart:async';
-
-import 'package:danna_app/core/constants/api_constants.dart';
 import 'package:danna_app/core/models/message.dart';
 import 'package:danna_app/core/network/api_failure.dart';
 import 'package:danna_app/core/providers/core_providers.dart';
@@ -11,7 +10,6 @@ import 'package:danna_app/core/theme/app_spacing.dart';
 import 'package:danna_app/core/widgets/app_fields.dart';
 import 'package:danna_app/core/widgets/async_states.dart';
 import 'package:danna_app/l10n/generated/app_localizations.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'messages_providers.dart';
 
@@ -26,23 +24,20 @@ class ThreadPage extends ConsumerStatefulWidget {
 
 class _ThreadPageState extends ConsumerState<ThreadPage> {
   final TextEditingController _controller = TextEditingController();
-  Timer? _pollTimer;
   bool _sending = false;
 
   @override
-  void initState() {
-    super.initState();
-    _pollTimer = Timer.periodic(ApiConstants.messagesPollInterval, (_) {
-      if (!mounted) return;
-      ref.invalidate(threadDetailProvider(widget.threadId));
-    });
-  }
-
-  @override
   void dispose() {
-    _pollTimer?.cancel();
     _controller.dispose();
     super.dispose();
+  }
+
+  void _goBack() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/messages');
+    }
   }
 
   void _refreshDetail() {
@@ -81,14 +76,24 @@ class _ThreadPageState extends ConsumerState<ThreadPage> {
     final connectivity = ref.watch(isOnlineProvider);
     final subject = detailAsync.value?.thread.subject.trim() ?? '';
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          subject.isEmpty ? l10n.messagesTitle : subject,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+    return PopScope(
+      canPop: context.canPop(),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) context.go('/messages');
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            onPressed: _goBack,
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            icon: const Icon(Icons.arrow_back),
+          ),
+          title: Text(
+            subject.isEmpty ? l10n.messagesTitle : subject,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
-      ),
       body: SafeArea(
         top: false,
         child: Column(
@@ -173,7 +178,8 @@ class _ThreadPageState extends ConsumerState<ThreadPage> {
           ],
         ),
       ),
-    );
+    ),
+  );
   }
 }
 

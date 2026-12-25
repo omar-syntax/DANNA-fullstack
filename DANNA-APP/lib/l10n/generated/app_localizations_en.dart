@@ -373,10 +373,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeStore => 'Store';
 
   @override
-  String get homeHealthLibrary => 'Library';
+  String get homeCommunity => 'Community';
 
   @override
-  String get homeCommunity => 'Community';
+  String get articlesTitle => 'Articles';
+
+  @override
+  String get articlesSubtitle =>
+      'Read practical neonatal guidance from DANNA doctors and hospitals.';
+
+  @override
+  String get articlesReadOnWebsite => 'Read on website';
+
+  @override
+  String get articlesPublished => 'Published';
+
+  @override
+  String get articlesLoading => 'Loading articles...';
+
+  @override
+  String get articlesError =>
+      'Articles could not be loaded. Check your connection and try again.';
+
+  @override
+  String get articlesEmptyTitle => 'No published articles yet';
+
+  @override
+  String get articlesEmptyBody =>
+      'New guidance from DANNA doctors and hospitals will appear here.';
+
+  @override
+  String get articlesOpenError => 'The article website could not be opened.';
+
+  @override
+  String get homeArticles => 'Articles';
+
+  @override
+  String get homeArticlesBadge => 'Guidance';
+
+  @override
+  String get homeCardArticlesBody =>
+      'Read practical guidance from DANNA doctors and hospitals.';
 
   @override
   String get homeGoodMorning => 'Good morning';

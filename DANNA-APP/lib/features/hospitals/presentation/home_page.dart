@@ -187,6 +187,23 @@ class _HomePageState extends State<HomePage>
                         const SizedBox(height: 12),
                         _reveal(
                           start: 0.4,
+                          child: _ShowcaseCard(
+                            key: const ValueKey<String>('home-card-articles'),
+                            badge: l10n.homeArticlesBadge,
+                            title: l10n.homeArticles,
+                            body: l10n.homeCardArticlesBody,
+                            icon: Icons.menu_book_rounded,
+                            imageAsset:
+                                'assets/images/handoff/home-hero-nicu.jpg',
+                            imageKey: const ValueKey<String>(
+                              'home-card-articles-image',
+                            ),
+                            onTap: () => context.push('/articles'),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        _reveal(
+                          start: 0.48,
                           child: _StoreCard(
                             key: const ValueKey<String>('home-card-store'),
                             badge: l10n.homeStoreBadge,
@@ -201,7 +218,7 @@ class _HomePageState extends State<HomePage>
                         ),
                         const SizedBox(height: 18),
                         _reveal(
-                          start: 0.48,
+                          start: 0.56,
                           child: _TrustNote(text: l10n.homeTrustNote),
                         ),
                       ],
@@ -483,7 +500,7 @@ class _BrandBar extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final showWordmark = constraints.maxWidth >= 300;
+        final showWordmark = constraints.maxWidth >= 360;
         return Row(
           children: <Widget>[
             const _LogoBadge(),

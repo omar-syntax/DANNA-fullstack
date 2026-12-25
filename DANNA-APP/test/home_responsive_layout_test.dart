@@ -10,7 +10,7 @@ void main() {
   const widths = <double>[320, 390, 430, 800];
 
   for (final locale in const <Locale>[Locale('en'), Locale('ar')]) {
-    testWidgets('Home shows the hero and exactly four feature cards '
+    testWidgets('Home shows the hero and exactly five feature cards '
         '(${locale.languageCode})', (tester) async {
       final l10n = await AppLocalizations.delegate.load(locale);
       tester.view.devicePixelRatio = 1;
@@ -44,6 +44,7 @@ void main() {
           'home-card-hospitals',
           'home-card-doctors',
           'home-card-community',
+          'home-card-articles',
           'home-card-store',
         ]) {
           expect(find.byKey(ValueKey<String>(card)), findsOneWidget);
@@ -58,6 +59,7 @@ void main() {
         expect(find.text(l10n.homeDoctors), findsOneWidget);
         expect(find.text(l10n.homeCommunity), findsOneWidget);
         expect(find.text(l10n.homeStore), findsOneWidget);
+        expect(find.text(l10n.homeArticles), findsOneWidget);
         expect(find.text(l10n.homeTrustNote), findsOneWidget);
 
         final direction = Directionality.of(
@@ -91,6 +93,7 @@ void main() {
       'hospitals': '/hospitals',
       'doctors': '/doctors',
       'community': '/community',
+      'articles': '/articles',
       'store': '/store',
     };
     final router = GoRouter(

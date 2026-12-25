@@ -2,7 +2,7 @@
 abstract final class ApiConstants {
   /// Production API. Kept intentionally fixed for this deployment.
   static const String baseUrl =
-      'https://backend-production-e2af4133.up.railway.app';
+      'https://backend-production-0ecde88d.up.railway.app';
 
   // Discovery GETs stay fast and are retried when a cold Railway container
   // wakes up. Mutations get a longer single attempt because they are not
@@ -23,8 +23,8 @@ abstract final class ApiConstants {
   /// immediate network refresh. Stale data is still shown while refreshing.
   static const Duration hospitalCacheFreshFor = Duration(seconds: 60);
 
-  /// Polling intervals for the polling-only notification/message architecture.
-  static const Duration messagesPollInterval = Duration(seconds: 20);
+  /// Refresh cadence for near-real-time message and notification updates.
+  static const Duration messagesPollInterval = Duration(seconds: 2);
   static const Duration bookingsPollInterval = Duration(seconds: 30);
 
   static const String tokenKey = 'danna.auth_token';

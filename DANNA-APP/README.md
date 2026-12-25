@@ -7,7 +7,7 @@ Bilingual (Arabic/English, RTL-aware) Flutter client for neonatal incubator disc
 - Feature-first folders under `lib/features/*` (`data`, `presentation`).
 - Riverpod 3 for state, Dio for HTTP, go_router for navigation, ARB localization.
 - Typed manual models (no code generation) and a single `ApiClient` for auth, retries and failure mapping.
-- No Firebase. Messages and notifications are derived from polling.
+- No Firebase. Messages and notifications use near-real-time API refresh.
 
 ## Setup
 

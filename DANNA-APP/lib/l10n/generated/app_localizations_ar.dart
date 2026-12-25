@@ -373,10 +373,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeStore => 'المتجر';
 
   @override
-  String get homeHealthLibrary => 'المكتبة';
+  String get homeCommunity => 'المجتمع';
 
   @override
-  String get homeCommunity => 'المجتمع';
+  String get articlesTitle => 'المقالات';
+
+  @override
+  String get articlesSubtitle =>
+      'اقرئي إرشادات عملية لحديثي الولادة من أطباء ومستشفيات ضُنى.';
+
+  @override
+  String get articlesReadOnWebsite => 'اقرئي على الموقع';
+
+  @override
+  String get articlesPublished => 'منشور';
+
+  @override
+  String get articlesLoading => 'جارٍ تحميل المقالات...';
+
+  @override
+  String get articlesError =>
+      'تعذّر تحميل المقالات. تحققي من اتصالك وحاولي مرة أخرى.';
+
+  @override
+  String get articlesEmptyTitle => 'لا توجد مقالات منشورة بعد';
+
+  @override
+  String get articlesEmptyBody =>
+      'ستظهر هنا الإرشادات الجديدة من أطباء ومستشفيات ضُنى.';
+
+  @override
+  String get articlesOpenError => 'تعذّر فتح موقع المقال.';
+
+  @override
+  String get homeArticles => 'المقالات';
+
+  @override
+  String get homeArticlesBadge => 'إرشادات';
+
+  @override
+  String get homeCardArticlesBody =>
+      'اقرئي إرشادات عملية من أطباء ومستشفيات ضُنى.';
 
   @override
   String get homeGoodMorning => 'صباح الخير';

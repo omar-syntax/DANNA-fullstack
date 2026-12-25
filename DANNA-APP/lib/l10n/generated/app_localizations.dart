@@ -794,17 +794,83 @@ abstract class AppLocalizations {
   /// **'Store'**
   String get homeStore;
 
-  /// No description provided for @homeHealthLibrary.
-  ///
-  /// In en, this message translates to:
-  /// **'Library'**
-  String get homeHealthLibrary;
-
   /// No description provided for @homeCommunity.
   ///
   /// In en, this message translates to:
   /// **'Community'**
   String get homeCommunity;
+
+  /// No description provided for @articlesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles'**
+  String get articlesTitle;
+
+  /// No description provided for @articlesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read practical neonatal guidance from DANNA doctors and hospitals.'**
+  String get articlesSubtitle;
+
+  /// No description provided for @articlesReadOnWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Read on website'**
+  String get articlesReadOnWebsite;
+
+  /// No description provided for @articlesPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get articlesPublished;
+
+  /// No description provided for @articlesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading articles...'**
+  String get articlesLoading;
+
+  /// No description provided for @articlesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles could not be loaded. Check your connection and try again.'**
+  String get articlesError;
+
+  /// No description provided for @articlesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No published articles yet'**
+  String get articlesEmptyTitle;
+
+  /// No description provided for @articlesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New guidance from DANNA doctors and hospitals will appear here.'**
+  String get articlesEmptyBody;
+
+  /// No description provided for @articlesOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'The article website could not be opened.'**
+  String get articlesOpenError;
+
+  /// No description provided for @homeArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles'**
+  String get homeArticles;
+
+  /// No description provided for @homeArticlesBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance'**
+  String get homeArticlesBadge;
+
+  /// No description provided for @homeCardArticlesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Read practical guidance from DANNA doctors and hospitals.'**
+  String get homeCardArticlesBody;
 
   /// No description provided for @homeGoodMorning.
   ///

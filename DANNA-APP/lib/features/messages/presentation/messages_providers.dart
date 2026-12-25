@@ -6,7 +6,7 @@ import '../data/messages_repository.dart';
 
 export '../data/messages_repository.dart' show messagesRepositoryProvider;
 
-/// Polls the inbox for as long as it is watched. A failed poll keeps the last
+/// Refreshes the inbox while it is watched. A failed refresh keeps the last
 /// known list and never terminates the stream.
 final messageThreadsProvider = StreamProvider<List<MessageThread>>((
   ref,
@@ -20,7 +20,7 @@ final messageThreadsProvider = StreamProvider<List<MessageThread>>((
     try {
       lastKnown = await repository.threads();
     } catch (_) {
-      // Transient failures must not kill the polling loop.
+      // Transient failures must not kill the refresh loop.
       failed = true;
     }
 
@@ -38,7 +38,25 @@ final unreadMessagesProvider = Provider<int>((ref) {
 });
 
 final threadDetailProvider =
-    FutureProvider.family<
+    StreamProvider.family<
       ({MessageThread thread, List<ChatMessage> messages}),
       int
-    >((ref, id) => ref.read(messagesRepositoryProvider).thread(id));
+    >((ref, id) async* {
+      final repository = ref.read(messagesRepositoryProvider);
+      ({MessageThread thread, List<ChatMessage> messages})? lastKnown;
+      var firstAttempt = true;
+
+      while (true) {
+        try {
+          lastKnown = await repository.thread(id);
+        } catch (_) {
+          if (firstAttempt) rethrow;
+          // Keep rendering the last successful conversation during outages.
+        }
+
+        if (lastKnown != null) yield lastKnown;
+        firstAttempt = false;
+        await Future<void>.delayed(ApiConstants.messagesPollInterval);
+      }
+    });
+

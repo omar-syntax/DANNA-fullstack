@@ -39,7 +39,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
     await showAppBottomSheet<void>(
       context,
       title: l10n.messagesNewThread,
-      child: _NewThreadSheet(onCreated: (id) => context.go('/messages/$id')),
+      child: _NewThreadSheet(onCreated: (id) => context.push('/messages/$id')),
     );
   }
 
@@ -125,7 +125,7 @@ class _ThreadTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsetsDirectional.only(bottom: AppSpacing.md),
       child: ListTile(
-        onTap: () => context.go('/messages/${thread.id}'),
+        onTap: () => context.push('/messages/${thread.id}'),
         title: Text(
           subject.isEmpty ? l10n.messagesTitle : subject,
           style: theme.textTheme.titleMedium,

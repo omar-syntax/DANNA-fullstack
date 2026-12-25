@@ -185,7 +185,7 @@ class _NotificationTile extends StatelessWidget {
       ),
       onTap: () {
         unawaited(_markCategorySeen(ref, notification));
-        context.go(notification.route);
+        context.push(notification.route);
       },
     );
   }
