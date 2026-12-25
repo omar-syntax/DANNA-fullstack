@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureActiveAccount;
+use App\Http\Middleware\EnsureArticleManager;
 use App\Http\Middleware\EnsureHospitalUser;
 use App\Http\Middleware\EnsurePatientUser;
 use App\Http\Middleware\EnsureSuperAdmin;
@@ -24,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'account.active' => EnsureActiveAccount::class,
             'patient.active' => EnsurePatientUser::class,
+            'role.article_manager' => EnsureArticleManager::class,
             'role.hospital' => EnsureHospitalUser::class,
             'role.super_admin' => EnsureSuperAdmin::class,
         ]);

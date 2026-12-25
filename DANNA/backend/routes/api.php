@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AdminAnalyticsController;
+use App\Http\Controllers\Api\AdminArticleController;
 use App\Http\Controllers\Api\AdminAuditLogController;
 use App\Http\Controllers\Api\AdminDoctorController;
 use App\Http\Controllers\Api\AdminProductCategoryController;
@@ -26,6 +27,7 @@ use App\Http\Controllers\Api\MobileMessageController;
 use App\Http\Controllers\Api\MobileNewbornController;
 use App\Http\Controllers\Api\MobilePatientProfileController;
 use App\Http\Controllers\Api\PasswordController;
+use App\Http\Controllers\Api\PublicArticleController;
 use App\Http\Controllers\Api\PublicHospitalController;
 use App\Http\Controllers\Api\PublicIncubatorBookingController;
 use App\Http\Controllers\Api\UserAccountStatusController;
@@ -97,6 +99,10 @@ Route::get('/public/hospitals', [PublicHospitalController::class, 'index'])
     ->middleware('throttle:60,1');
 Route::post('/public/incubator-bookings', [PublicIncubatorBookingController::class, 'store'])
     ->middleware('throttle:10,1');
+Route::get('/public/articles', [PublicArticleController::class, 'index'])
+    ->middleware('throttle:60,1');
+Route::get('/public/articles/{article}', [PublicArticleController::class, 'show'])
+    ->middleware('throttle:60,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'user']);
@@ -136,7 +142,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::patch('/doctors/{doctor}', [AdminDoctorController::class, 'update']);
             Route::patch('/doctors/{doctor}/status', [AdminDoctorController::class, 'updateStatus']);
             Route::delete('/doctors/{doctor}', [AdminDoctorController::class, 'destroy']);
-
+            Route::get('/articles', [AdminArticleController::class, 'index']);
+            Route::post('/articles', [AdminArticleController::class, 'store']);
+            Route::get('/articles/{article}', [AdminArticleController::class, 'show']);
+            Route::patch('/articles/{article}', [AdminArticleController::class, 'update']);
+            Route::delete('/articles/{article}', [AdminArticleController::class, 'destroy']);
+            Route::patch('/articles/{article}/publication', [AdminArticleController::class, 'updatePublication']);
             Route::get('/products', [AdminProductController::class, 'index']);
             Route::post('/products', [AdminProductController::class, 'store']);
             Route::patch('/products/{product}', [AdminProductController::class, 'update']);
@@ -186,5 +197,14 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::patch('/incubator-units/{incubatorUnit}', [IncubatorUnitController::class, 'update']);
             Route::delete('/incubator-units/{incubatorUnit}', [IncubatorUnitController::class, 'destroy']);
         });
+        Route::middleware('role.article_manager')->prefix('hospital')->group(function () {
+            Route::get('/articles', [AdminArticleController::class, 'index']);
+            Route::post('/articles', [AdminArticleController::class, 'store']);
+            Route::get('/articles/{article}', [AdminArticleController::class, 'show']);
+            Route::patch('/articles/{article}', [AdminArticleController::class, 'update']);
+            Route::delete('/articles/{article}', [AdminArticleController::class, 'destroy']);
+            Route::patch('/articles/{article}/publication', [AdminArticleController::class, 'updatePublication']);
+        });
+
     });
 });
