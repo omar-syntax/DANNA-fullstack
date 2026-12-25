@@ -4,5 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "railway": "^3.26.0"
   }
 }
